@@ -79,8 +79,8 @@ keymap("n", "<leader>h", ":noh<CR>", opts)
 -- vim.api.nvim_set_keymap('i', '<C-BS>', '<C-W>', { noremap = true }) -- update, i just rempped it to my kitty terminal itself
 
 -- Mapping of file tree
-vim.keymap.set("n", "<leader>e", "<CMD>Fyler kind=split_right<CR>", { desc = "Opens the fyler tree" })
-vim.keymap.set("n", "<leader>E", "<CMD>Fyler kind=float<CR>", { desc = "Opens the fyler tree in float" })
+vim.keymap.set("n", "<leader>e", function() require("fyler").open({ kind = "split_right" }) end, { desc = "Opens the fyler tree" })
+vim.keymap.set("n", "<leader>E", function() require("fyler").open({ kind = "floating" }) end, { desc = "Opens the fyler tree in float" })
 
 -- It will make sure that the cursor in the middle of the file wile navigating
 vim.keymap.set("n", "<C-d>", "<C-d>zz")

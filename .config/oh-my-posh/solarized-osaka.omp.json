@@ -1,0 +1,188 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "console_title_template": "{{ .Shell }} in {{ .Folder }}",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "session",
+          "style": "diamond",
+          "foreground": "#fdf5e2",
+          "background": "#268bd3",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b0",
+          "template": " {{ .UserName }} "
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "foreground": "#fdf5e2",
+          "background": "#1a6397",
+          "powerline_symbol": "\ue0b0",
+          "options": {
+            "style": "folder",
+            "folder_separator_icon": " \ue0b1 ",
+            "home_icon": "~"
+          },
+          "template": " \uf114 {{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "foreground": "#001419",
+          "background": "#b28500",
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#db302d{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#d23681{{ end }}",
+            "{{ if gt .Ahead 0 }}#29a298{{ end }}",
+            "{{ if gt .Behind 0 }}#268bd3{{ end }}"
+          ],
+          "powerline_symbol": "\ue0b0",
+          "options": {
+            "branch_icon": "\ue0a0 ",
+            "branch_identical_icon": "\u2261",
+            "branch_ahead_icon": "\u2191",
+            "branch_behind_icon": "\u2193",
+            "branch_gone_icon": "\u2262"
+          },
+          "template": " {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} "
+        },
+        {
+          "type": "node",
+          "style": "powerline",
+          "foreground": "#001419",
+          "background": "#849900",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue718 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} "
+        },
+        {
+          "type": "go",
+          "style": "powerline",
+          "foreground": "#001419",
+          "background": "#29a298",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue626 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "python",
+          "style": "powerline",
+          "foreground": "#001419",
+          "background": "#ffbf00",
+          "powerline_symbol": "\ue0b0",
+          "options": {
+            "display_mode": "files",
+            "fetch_virtual_env": false
+          },
+          "template": " \ue235 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "rust",
+          "style": "powerline",
+          "foreground": "#fdf5e2",
+          "background": "#ca4c16",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue7a8 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "java",
+          "style": "powerline",
+          "foreground": "#fdf5e2",
+          "background": "#d23681",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue738 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "ruby",
+          "style": "powerline",
+          "foreground": "#fdf5e2",
+          "background": "#db302d",
+          "powerline_symbol": "\ue0b0",
+          "options": {
+            "display_mode": "files"
+          },
+          "template": " \ue791 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "php",
+          "style": "powerline",
+          "foreground": "#fdf5e2",
+          "background": "#6d72c5",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue73d {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "dotnet",
+          "style": "powerline",
+          "foreground": "#fdf5e2",
+          "background": "#586e74",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue77f {{ if .Unsupported }}\uf071{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "lua",
+          "style": "powerline",
+          "foreground": "#fdf5e2",
+          "background": "#268bd3",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue620 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "dart",
+          "style": "powerline",
+          "foreground": "#001419",
+          "background": "#46acf5",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue798 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "elixir",
+          "style": "powerline",
+          "foreground": "#fdf5e2",
+          "background": "#6d72c5",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue62d {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "swift",
+          "style": "powerline",
+          "foreground": "#001419",
+          "background": "#f55350",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue755 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "kotlin",
+          "style": "powerline",
+          "foreground": "#001419",
+          "background": "#b7f900",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue634 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "flutter",
+          "style": "powerline",
+          "foreground": "#fdf5e2",
+          "background": "#268bd3",
+          "powerline_symbol": "\ue0b0",
+          "template": " \ue753 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "#839395",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#f55350{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "template": " \u276f "
+        }
+      ]
+    }
+  ]
+}

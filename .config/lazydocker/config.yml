@@ -1,0 +1,12 @@
+# Solarized Osaka (same palette as kitty, herdr and Neovim)
+gui:
+  theme:
+    activeBorderColor:
+      - "#c94c16"
+      - "bold"
+    inactiveBorderColor:
+      - "#664c00"
+    selectedLineBgColor:
+      - "#1a6397"
+    optionsTextColor:
+      - "#268bd3"

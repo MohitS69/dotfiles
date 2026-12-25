@@ -1,47 +1,49 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
-		branch = "master",
-		event = { "BufReadPre", "BufNewFile" },
+		lazy = false,
 		build = ":TSUpdate",
 		dependencies = {
 			"windwp/nvim-ts-autotag",
 		},
 		config = function()
-			-- import nvim-treesitter plugin
-			local treesitter = require("nvim-treesitter.configs")
+			local install_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "site")
+			local treesitter = require("nvim-treesitter")
+			local parsers = {
+				"json",
+				"javascript",
+				"typescript",
+				"tsx",
+				"yaml",
+				"html",
+				"css",
+				"bash",
+				"lua",
+				"vim",
+				"dockerfile",
+				"gitignore",
+				"go",
+			}
 
-			-- configure treesitter
-			treesitter.setup({ -- enable syntax highlighting
-				highlight = {
-					enable = true,
-				},
-				-- enable indentation
-				indent = { enable = true },
-				-- enable autotagging (w/ nvim-ts-autotag plugin)
-				autotag = {
-					enable = true,
-				},
-				-- ensure these language parsers are installed
-				ensure_installed = {
-					"json",
-					"javascript",
-					"typescript",
-					"tsx",
-					"yaml",
-					"html",
-					"css",
-					"bash",
-					"lua",
-					"vim",
-					"dockerfile",
-					"gitignore",
-                    "go"
-				},
+			treesitter.setup({
+				install_dir = install_dir,
 			})
+			treesitter.install(parsers)
 
-			-- enable nvim-ts-context-commentstring plugin for commenting tsx and jsx
+			require("nvim-ts-autotag").setup({})
 			require("ts_context_commentstring").setup({})
+
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
+				callback = function(args)
+					local ok, parser = pcall(vim.treesitter.get_parser, args.buf)
+					if not (ok and parser) then
+						return
+					end
+					vim.treesitter.start(args.buf)
+					vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				end,
+			})
 		end,
 	},
 }
