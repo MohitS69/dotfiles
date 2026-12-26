@@ -15,6 +15,8 @@ return {
 				css = { "prettier" },
 				html = { "prettier" },
 				json = { "prettier" },
+				jsonc = { "prettier" },
+				json5 = { "prettier" },
 				yaml = { "prettier" },
 				markdown = { "prettier" },
 				graphql = { "prettier" },
@@ -27,7 +29,7 @@ return {
 		}
 		vim.keymap.set({ "n", "v" }, "<leader>f", function()
 			conform.format({
-				lsp_fallback = true,
+				lsp_format = "fallback",
 				timeout_ms = 1000,
 				async = false,
 			})
