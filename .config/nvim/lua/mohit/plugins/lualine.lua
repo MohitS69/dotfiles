@@ -3,7 +3,11 @@ local function current_session_name()
 	if session == nil or session == "" then
 		return ""
 	end
-	return vim.fn.fnamemodify(session, ":t:r")
+	local name = vim.fn.fnamemodify(session, ":t:r")
+	name = name:gsub("%%(%x%x)", function(hex)
+		return string.char(tonumber(hex, 16))
+	end)
+	return vim.fn.fnamemodify(name, ":t")
 end
 
 return {
