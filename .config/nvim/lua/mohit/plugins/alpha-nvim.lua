@@ -34,11 +34,13 @@ return {
 			"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
 		}
 
+		local button_opts = { noremap = true, silent = true, nowait = false }
 		local buttons = {
 			type = "group",
 			val = {
-				dashboard.button("SPC s", "󰈞  Search sessions", "<cmd>Sessions<CR>"),
-				dashboard.button("SPC qs", "󰉋  Search sessions (cd shell)", "<cmd>SessionsCwd<CR>"),
+				dashboard.button("SPC s", "  Open current session", "<cmd>SessionCurrent<CR>", button_opts),
+				dashboard.button("SPC sl", "󰈞  List sessions", "<cmd>Sessions<CR>", button_opts),
+				dashboard.button("SPC sO", "󰉋  List sessions (cd shell)", "<cmd>SessionsCwd<CR>", button_opts),
 			},
 			opts = {
 				spacing = 1,

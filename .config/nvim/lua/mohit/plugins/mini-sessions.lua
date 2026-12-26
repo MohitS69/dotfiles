@@ -125,6 +125,17 @@ local function open_sessions_picker(sync_cwd)
 		:find()
 end
 
+local function open_current_session()
+	local mini_sessions = require("mini.sessions")
+	local name = session_name()
+	local file = vim.fs.joinpath(mini_sessions.config.directory, name)
+	if vim.fn.filereadable(file) ~= 1 then
+		vim.notify("No session found for current directory", vim.log.levels.WARN)
+		return
+	end
+	mini_sessions.read(name, { force = true, verbose = false })
+end
+
 return {
 	"nvim-mini/mini.sessions",
 	version = false,
@@ -140,18 +151,22 @@ return {
 			verbose = { read = false, write = false, delete = true },
 		})
 
+		vim.api.nvim_create_user_command("SessionCurrent", open_current_session, {
+			desc = "Open session for current directory",
+		})
 		vim.api.nvim_create_user_command("Sessions", function()
 			open_sessions_picker(false)
 		end, { desc = "Open sessions picker" })
 		vim.api.nvim_create_user_command("SessionsCwd", function()
 			open_sessions_picker(true)
 		end, { desc = "Open sessions picker and cd shell on exit" })
-		vim.keymap.set("n", "<leader>s", function()
+		vim.keymap.set("n", "<leader>s", open_current_session, { desc = "Open session for current directory" })
+		vim.keymap.set("n", "<leader>sl", function()
 			open_sessions_picker(false)
-		end, { desc = "Open sessions picker" })
-		vim.keymap.set("n", "<leader>qs", function()
+		end, { desc = "List sessions" })
+		vim.keymap.set("n", "<leader>sO", function()
 			open_sessions_picker(true)
-		end, { desc = "Open sessions picker and cd shell on exit" })
+		end, { desc = "List sessions and cd shell on exit" })
 
 		local group = vim.api.nvim_create_augroup("UserMiniSessions", { clear = true })
 		local path = vim.fs.joinpath(session_dir, session_name())
