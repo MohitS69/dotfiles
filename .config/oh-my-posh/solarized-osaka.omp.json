@@ -28,7 +28,7 @@
             "folder_separator_icon": " \ue0b1 ",
             "home_icon": "~"
           },
-          "template": " \uf114 {{ .Path }} "
+          "template": " \uea83 {{ .Path }} "
         },
         {
           "type": "git",
