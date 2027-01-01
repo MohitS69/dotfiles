@@ -27,12 +27,5 @@ return {
 		conform.formatters.prettier = {
 			prepend_args = { "--tab-width", "4" },
 		}
-		vim.keymap.set({ "n", "v" }, "<leader>f", function()
-			conform.format({
-				lsp_format = "fallback",
-				timeout_ms = 1000,
-				async = false,
-			})
-		end, { desc = "Format file or range (in visual mode)" })
 	end,
 }

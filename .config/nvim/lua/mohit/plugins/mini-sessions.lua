@@ -160,13 +160,6 @@ return {
 		vim.api.nvim_create_user_command("SessionsCwd", function()
 			open_sessions_picker(true)
 		end, { desc = "Open sessions picker and cd shell on exit" })
-		vim.keymap.set("n", "<leader>s", open_current_session, { desc = "Open session for current directory" })
-		vim.keymap.set("n", "<leader>sl", function()
-			open_sessions_picker(false)
-		end, { desc = "List sessions" })
-		vim.keymap.set("n", "<leader>sO", function()
-			open_sessions_picker(true)
-		end, { desc = "List sessions and cd shell on exit" })
 
 		local group = vim.api.nvim_create_augroup("UserMiniSessions", { clear = true })
 		local path = vim.fs.joinpath(session_dir, session_name())
